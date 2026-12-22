@@ -823,7 +823,7 @@ export const TOOL_DEFINITIONS = [
       type: "object",
       properties: {
         engine: { type: "string" },
-        status: { type: "string", enum: ["AUDITED", "FALLBACK"] },
+        status: { type: "string", enum: ["AUDITED"] },
         latencyMs: { type: "number" },
         tokens: { type: "object" },
         metrics: { type: "object" },
