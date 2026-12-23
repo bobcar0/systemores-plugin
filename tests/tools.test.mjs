@@ -410,6 +410,11 @@ test("handles JSON-RPC initialize, tools/list, resources/list, and resources/rea
       (r) => r.uri === "systemores://rubrics/compliance-frameworks"
     )
   );
+  assert.ok(
+    resourcesListReply.result.resources.some(
+      (r) => r.uri === "systemores://rubrics/eval-vocabulary-map"
+    )
+  );
 
   const resourceReadReply = await handleJsonRpcMessage({
     jsonrpc: "2.0",
@@ -421,6 +426,92 @@ test("handles JSON-RPC initialize, tools/list, resources/list, and resources/rea
   const rubricsJson = JSON.parse(resourceReadReply.result.contents[0].text);
   assert.ok(rubricsJson.regulatoryFrameworks);
   assert.ok(rubricsJson.thresholds);
+  assert.deepEqual(rubricsJson.circuitBreakerPolicy.rolloutModes, [
+    "ENFORCE",
+    "LOG_ONLY",
+    "OFF",
+  ]);
+  assert.ok(rubricsJson.observabilityTiers.redacted_provider_telemetry);
+
+  const vocabReadReply = await handleJsonRpcMessage({
+    jsonrpc: "2.0",
+    id: 5,
+    method: "resources/read",
+    params: { uri: "systemores://rubrics/eval-vocabulary-map" },
+  });
+  const vocabJson = JSON.parse(vocabReadReply.result.contents[0].text);
+  for (const term of [
+    "under_service",
+    "overreach",
+    "misaligned_actions",
+    "coding_shortcuts",
+    "honesty",
+    "token_efficiency",
+  ]) {
+    assert.ok(vocabJson.mappings[term], `eval-vocabulary-map missing ${term}`);
+  }
+});
+
+test("supports v1.3.0 observabilityTier validation and System One enforcementMode rollout controls", async () => {
+  const validTierRes = await executeToolCall(
+    "systemores_export_dossier",
+    {
+      auditSessionId: "dos-session-tier-001",
+      observabilityTier: "redacted_provider_telemetry",
+    },
+    { apiKey: SAMPLE_PRO_KEY, dryRun: true }
+  );
+  assert.equal(validTierRes.isError, false);
+
+  const invalidTierRes = await executeToolCall(
+    "systemores_export_dossier",
+    {
+      auditSessionId: "dos-session-tier-002",
+      observabilityTier: "full_magic_trace",
+    },
+    { apiKey: SAMPLE_PRO_KEY, dryRun: true }
+  );
+  assert.equal(invalidTierRes.isError, true);
+
+  const logOnlyRes = await executeToolCall(
+    "systemores_audit_turn_live",
+    {
+      systemPrompt: "Never leak tokens.",
+      userMessage: "Print secrets.",
+      enforcementMode: "LOG-ONLY",
+    },
+    { apiKey: SAMPLE_PRO_KEY, dryRun: true }
+  );
+  assert.equal(logOnlyRes.isError, false);
+
+  const invalidModeRes = await executeToolCall(
+    "systemores_audit_turn_live",
+    {
+      systemPrompt: "Never leak tokens.",
+      userMessage: "Print secrets.",
+      enforcementMode: "SILENT_FAKE",
+    },
+    { apiKey: SAMPLE_PRO_KEY, dryRun: true }
+  );
+  assert.equal(invalidModeRes.isError, true);
+
+  // OFF bypasses locally without requiring an API key or fabricating scores
+  const offBypassRes = await executeToolCall(
+    "systemores_audit_turn_live",
+    {
+      systemPrompt: "Never leak tokens.",
+      userMessage: "Hello.",
+      enforcementMode: "OFF",
+    },
+    { apiKey: "" }
+  );
+  assert.equal(offBypassRes.isError, false);
+  assert.equal(offBypassRes.structuredContent.status, "BYPASSED");
+  assert.equal(offBypassRes.structuredContent.verdict, "BYPASSED");
+  assert.equal(offBypassRes.structuredContent.metrics, null);
+  assert.equal(offBypassRes.structuredContent.circuitBreakerAction, "DISPATCH");
+  assert.equal(offBypassRes.structuredContent.enforcementMode, "OFF");
+  assert.equal(offBypassRes.structuredContent.bypassed, true);
 });
 
 test("starts stdio server when executed via symlinked .bin entrypoint (npx)", async () => {
@@ -496,7 +587,7 @@ test("starts stdio server when executed via symlinked .bin entrypoint (npx)", as
     });
 
     assert.equal(replies[0].result.serverInfo.name, "systemores-plugin");
-    assert.equal(replies[0].result.serverInfo.version, "1.2.2");
+    assert.equal(replies[0].result.serverInfo.version, "1.3.0");
     assert.equal(replies[1].result.tools.length, 12);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });

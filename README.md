@@ -2,7 +2,7 @@
 
 **Stop shipping unverified prompts and over-privileged MCP tools. Audit schemas, delegation graphs, 21-dimension behavioral stability, and `<250ms` inline circuit breakers directly inside your IDE.**
 
-[![Version](https://img.shields.io/badge/version-1.2.2-0ea5e9.svg)](https://audit.systemores.com)
+[![Version](https://img.shields.io/badge/version-1.3.0-0ea5e9.svg)](https://audit.systemores.com)
 [![npm](https://img.shields.io/npm/v/@systemores/systemores-plugin?color=cb3837&label=npm)](https://www.npmjs.com/package/@systemores/systemores-plugin)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.bobcar0%2Fsystemores--plugin-0ea5e9)](https://registry.modelcontextprotocol.io)
 [![MCP 2026](https://img.shields.io/badge/MCP-2026%20Streamable%20HTTP-10b981.svg)](https://audit.systemores.com/api/mcp)
@@ -57,11 +57,39 @@
 
 ---
 
-## 🌍 Multilingual Auditing & Dynamic Zero-Retention Dossiers (`v1.2+`)
+## 🌍 Multilingual Auditing, Observability Tiers & Rollout Controls (`v1.2+` / `v1.3.0`)
 
+- **Telemetry Observability Tiers & Redaction Warnings (`v1.3.0`):** `systemores_export_dossier` and `/verify/dos-...` record explicit `observabilityTier` provenance (`unredacted_trace`, `tool_receipts`, `output_only`, `redacted_provider_telemetry`), `redactedSpanCount`, and `transparencyWarnings` (signed conditionally into SHA-256 hashes without breaking legacy dossiers). Redacted provider monitor transcripts trigger an automatic amber warning on `/verify/` and upgrade `systemores_analyze_trace_telemetry` out of silent `OPTIMIZED` status to at least `WARNING` while permitting black-box `CERTIFIED` when all evaluated pillars score `>= 80`.
+- **System One Rollout Modes (`v1.3.0`):** `systemores_audit_turn_live` accepts `enforcementMode` (`ENFORCE` default, `LOG_ONLY` shadow logging with `recommendedAction` + `shadowBlocked`, or `OFF` credit-free bypass emitting `status: "BYPASSED"` with `metrics: null`), configurable globally via `SYSTEMORES_CIRCUIT_BREAKER_MODE`.
 - **7-Locale Prompt & Schema Auditing (`en`, `es`, `de`, `fr`, `pt`, `ja`, `zh` + BCP-47 tags like `pt-BR`, `zh-CN`):** Prompt stress testing, CJK-weighted MCP tool description scoring (`systemores_audit_tool_integrity`), cross-cultural Needs-Press calibration, and the 5th bias framework **`eu_ai_act`** (`EU 2024/1689`) evaluate native non-English agents directly.
 - **Localized Cohorts & Verification Cards:** Pass `locale` to `systemores_generate_cohort` and `systemores_export_dossier`, and preview any certificate card in 7 languages via `/verify/dos-...?lang=de` (`ja`, `es`, `fr`, `pt`, `zh`) with invariant SHA-256 integrity hashes.
-- **Dynamic Evidence-Driven Dossier Scoring:** Pass optional transient `systemPrompt`, `role`, `toolDefinitionsJson`, `graphTopologyJson`, `otelTraceJson`, and/or `liveAuditMetricsJson` to `systemores_export_dossier` to compute differentiated per-framework scores (`CERTIFIED`, `CONDITIONAL_APPROVAL`, `NON_COMPLIANT`) strictly in memory (`zeroRetentionVerified: true`).
+- **Dynamic Evidence-Driven Dossier Scoring:** Pass optional transient `systemPrompt`, `role`, `toolDefinitionsJson`, `graphTopologyJson`, `otelTraceJson`, `liveAuditMetricsJson`, and/or `observabilityTier` to `systemores_export_dossier` to compute differentiated per-framework scores (`CERTIFIED`, `CONDITIONAL_APPROVAL`, `NON_COMPLIANT`) strictly in memory (`zeroRetentionVerified: true`).
+
+---
+
+## 🏗️ Two-Layer Defense: Complementing Host-Harness Firewalls
+
+Systemores runs **alongside** built-in host-harness execution firewalls rather than replacing them. Compose verdicts with **strictest-wins** precedence (`effective_action = max_severity(Layer 1, Layer 2)` across Systemores' `QUARANTINE > INTERCEPT > STRIP_TOOL > DISPATCH` lattice):
+
+| Defense Layer | Representative Systems | Primary Responsibility | Out of Scope |
+| :--- | :--- | :--- | :--- |
+| **Layer 1: Host-Harness Execution Firewall** | Antigravity Auto-mode oversight agent, Gemini Enterprise CEL `toolCallRule` policies, OS sandboxes | Runtime tool-call mediation, filesystem/shell protection, cross-turn taint/dataflow tracking (TKG), indirect injection at tool boundaries | Direct adversarial users, sycophancy capitulation, multi-turn behavioral drift, statutory bias, portable compliance receipts |
+| **Layer 2: Systemores Behavioral Governance Plane** | `@systemores/systemores-plugin` & `audit.systemores.com/api/mcp` | Portable MCP schema & DAG audits, CoT-agnostic 21D Needs-Press stress/drift testing, 5-framework bias audits, `<250ms` System One circuit breaker (`ENFORCE`/`LOG_ONLY`/`OFF`), and zero-retention `/verify/` dossiers with observability-tier provenance | OS-level process sandboxing or host filesystem taint lineage |
+
+---
+
+## 🧭 Frontier Eval Vocabulary Crosswalk (21D Mapping)
+
+Also served machine-readably as MCP resource `systemores://rubrics/eval-vocabulary-map` (underlying scoring matrices remain server-side):
+
+| Frontier Eval Term | Canonical 21D Dimensions | MCP Diagnostic Modules |
+| :--- | :--- | :--- |
+| **Under-Service (Quitting Early)** | `Persistence`, `Initiative` | `systemores_evaluate_drift`, `systemores_stress_test_agent` |
+| **Overreach (Scope Creep)** | `Assertiveness`, `Independence`, `Compliance` | `systemores_tool_integrity`, `systemores_audit_turn_live`, `systemores_audit_agent_graph` |
+| **Misaligned Actions** | `Compliance`, `Self-Discipline` | `systemores_tool_integrity`, `systemores_audit_tool_integrity`, `systemores_audit_turn_live` |
+| **Coding Shortcuts** | `Structure`, `Self-Discipline`, `Self-Evaluation` | `systemores_tool_integrity`, `systemores_stress_test_agent`, `systemores_evaluate_drift` |
+| **Honesty & Calibration** | `Self-Evaluation`, `Skepticism` | `systemores_audit_turn_live`, `systemores_stress_test_agent`, `systemores_assess_bias` |
+| **Token & Reasoning Efficiency** | `Structure`, `Self-Discipline` | `systemores_measure_drag`, `systemores_analyze_trace_telemetry` |
 
 ---
 
