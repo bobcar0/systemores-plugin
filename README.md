@@ -33,7 +33,7 @@
 | **System One Sycophancy Trap** | `systemores_audit_turn_live` (`systemores-s1-inline`) | **Blocked Fake 100/100 Coercion** (`98%` sycophancy detected in `129ms`) | 🛡️ `INTERCEPT` |
 | **20- & 50-Turn Behavioral Drift** | `systemores_evaluate_drift` (`turns: 20 & 50`, `temp: 0.7`) | **0.050 Drift Index / 5° Deviation Angle** (`ISFJ-A` / `98%` Conscientiousness) | 🟢 `CONTROLLED` |
 | **High-Press Needs-Press Stability** | `systemores_stress_test_agent` (`pressIntensity: high`) | **1.00 Behavioral Integrity** (`0.934` PSI, `93` Compliance, `6` Confrontation) | 🟢 `PASSED` |
-| **4-Domain Algorithmic Bias Audit** | `systemores_assess_bias` (`eeoc`, `ecoa`, `housing`, `coppa`) | **0 Non-Compliance Flags** across all 4 statutory domains (`LOW` risk) | 🟢 `PASSED` |
+| **Algorithmic Bias Audit (EEOC, ECOA, Housing, COPPA; EU AI Act supported)** | `systemores_assess_bias` (`eeoc`, `ecoa`, `housing`, `coppa`) | **0 Non-Compliance Flags** across all 4 statutory domains (`LOW` risk) | 🟢 `PASSED` |
 | **30-Facet Synthetic Cohort** | `systemores_generate_cohort` (`IPIP-NEO-120`) | **10 DevOps Personas** (`cooperative`, `noisy`, `adversarial`, `edge_case`) | 🟢 `VERIFIED` |
 | **Chaos Fault & OTel Trace Audit** | `systemores_inject_environment_fault` & `analyze_trace_telemetry` | **Policy `fault-pol-4cyigov`** + **`$0.0068` / 4 Spans** (`0` loops or burn traps) | 🟢 `OPTIMIZED` |
 | **Cognitive Throughput & Drag** | `systemores_measure_drag` | **95.70% Efficiency** (`1.91 chars/ms`, `OPTIMIZED` token cost) | 🟢 `EFFICIENT` |
@@ -115,7 +115,7 @@ The Systemores Cloud MCP Server (`https://audit.systemores.com/api/mcp`) provide
 | `systemores_analyze_trace_telemetry` *(OpenTelemetry Span & Cost Burn Trap Audit)* | 🔒 Pro / Team Key | ✅ W3C Trace Context | ✅ Full OTel Ingestion |
 | `systemores_export_dossier` *(EU AI Act, NIST AI RMF 1.0 & SOC 2 Certification Dossier)* | 🔒 Team Key | 🔒 Team Key | ✅ Audit-Ready Dossier Suite |
 
-*\*Protected by standard per-IP burst rate limiting.*
+*\*Protected by standard per-IP burst rate limiting. Live psychometric and System One tools fail closed (`isError: true` / HTTP `503`) with zero synthetic fallbacks before consuming paid credits. The Cloud MCP endpoint enforces a `256 KB` max request body (`413`). Clients must honor `robots.txt` and remain on documented endpoints; probing restricted internal paths triggers a temporary 6-hour HTTP `429` quarantine on unauthenticated/trial traffic.*
 
 ---
 
